@@ -6,7 +6,7 @@ import 'package:milk_tracker/widget_components/dialog_box.dart';
 class DashBoardCard {
   Widget card(
     String dayText,
-    double amount,
+    num amount,
       {
     bool totalCost = false,
     bool day = false,

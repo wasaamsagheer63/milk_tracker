@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:milk_tracker/database/objectbox.dart';
+import 'package:milk_tracker/view_models/dash_board_view_model.dart';
 import 'package:milk_tracker/widget_components/dashboard_card_component.dart';
 
 import '../widget_components/dialog_box.dart';
 
-class DashBoardView extends GetView {
+class DashBoardView extends GetView<DashBoardViewModel> {
   final DashBoardCard dashBoardCard = DashBoardCard();
   final DialogBoxComponent dialogBoxComponent = DialogBoxComponent();
-ObjectBox objectBox;
+final ObjectBox objectBox;
 
   DashBoardView({super.key, required this.objectBox});
 
@@ -39,14 +40,14 @@ ObjectBox objectBox;
                   children: [
                     InkWell(
                         onTap: (){
-                          dialogBoxComponent.entryDialog(context,"Morning Entry",objectBox, morning: true);
+                          dialogBoxComponent.entryDialog(context,"Morning Entry",objectBox,controller, morning: true);
                         },
-                        child: dashBoardCard.card("Morning", 40, day: true)),
+                        child: dashBoardCard.card("Morning",objectBox.getMilkByDate(controller.date())!.morningMilk, day: true)),
                     InkWell(
                         onTap: (){
-                          dialogBoxComponent.entryDialog(context,"Evening Entry", objectBox, evening: true);
+                          dialogBoxComponent.entryDialog(context,"Evening Entry", objectBox,controller, evening: true);
                         },
-                        child: dashBoardCard.card("Evening", 60)),
+                        child: dashBoardCard.card("Evening",objectBox.getMilkByDate(controller.date())!.eveningMilk)),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -55,7 +56,8 @@ ObjectBox objectBox;
                   children: [
                     dashBoardCard.card(
                       "TODAY'S TOTAL",
-                      100,
+                      objectBox.getMilkByDate(controller.date())!.morningMilk+
+                          objectBox.getMilkByDate(controller.date())!.eveningMilk,
                       total: true,
                       totalMilk: true,
                     ),

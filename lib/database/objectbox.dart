@@ -18,7 +18,15 @@ class ObjectBox{
     return ObjectBox._create(store);
   }
   int addData(Milk milkRecord){
-    return milk.put(milkRecord);
+   int id =  milk.put(milkRecord);
+   print(milkRecord.id);
+    return id;
+  }
+  Milk? getMilkByDate( String date){
+    Query query =milk.query(Milk_.date.equals(date)).build();
+    Milk? storedMilk =query.findFirst()??Milk(0, 0, "");
+    query.close();
+    return storedMilk;
   }
   void deleteObject(Milk milkRecord){
     milk.remove(milkRecord.id);
