@@ -23,13 +23,8 @@ class BottomItem {
             spacing: 5,
             children: [
               Icon(
-                home
-                    ? Icons.home
-                    : entry
-                    ? Icons.add
-                    : analytics
-                    ? Icons.pie_chart
-                    : history
+                home ? Icons.home:
+                history
                     ? Icons.history
                     : settings
                     ? Icons.settings
@@ -39,10 +34,6 @@ class BottomItem {
               Text(
                 home
                     ? "Dashboard"
-                    : entry
-                    ? "Add Entry"
-                    : analytics
-                    ? "Analytics"
                     : history
                     ? "History"
                     : settings
@@ -73,10 +64,6 @@ class BottomItem {
               Icon(
                 home
                     ? Icons.home
-                    : entry
-                    ? Icons.add
-                    : analytics
-                    ? Icons.pie_chart
                     : history
                     ? Icons.history
                     : settings
@@ -87,10 +74,6 @@ class BottomItem {
               Text(
                 home
                     ? "Dashboard"
-                    : entry
-                    ? "Add Entry"
-                    : analytics
-                    ? "Analytics"
                     : history
                     ? "History"
                     : settings

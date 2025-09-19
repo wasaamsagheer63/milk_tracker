@@ -63,14 +63,15 @@ final ObjectBox objectBox;
                     ),
                     dashBoardCard.card(
                       "TODAY'S Cost",
-                      12000.00,
+                      objectBox.getMilkByDate(controller.date()).pricePerLiter*(objectBox.getMilkByDate(controller.date())!.morningMilk+
+                          objectBox.getMilkByDate(controller.date()).eveningMilk),
                       total: true,
                       totalCost: true,
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                dashBoardCard.goalProgress(),
+                dashBoardCard.goalProgress(controller),
                 const SizedBox(height: 60),
               ],
             ),

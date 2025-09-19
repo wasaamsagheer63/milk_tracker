@@ -20,33 +20,39 @@ export 'package:objectbox/objectbox.dart'; // so that callers only have to impor
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(1, 2044609857449711072),
+    id: const obx_int.IdUid(1, 2541595248383457339),
     name: 'Milk',
-    lastPropertyId: const obx_int.IdUid(4, 8131225216428718578),
+    lastPropertyId: const obx_int.IdUid(5, 6888886950173744051),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 1267003265011962917),
+        id: const obx_int.IdUid(1, 3100124282165622914),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 3923122037164276791),
+        id: const obx_int.IdUid(2, 8734528902571117828),
         name: 'morningMilk',
         type: 6,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 2089919761601403814),
+        id: const obx_int.IdUid(3, 7845548307332381588),
         name: 'eveningMilk',
         type: 6,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 8131225216428718578),
+        id: const obx_int.IdUid(4, 2200387869188631550),
         name: 'date',
         type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(5, 6888886950173744051),
+        name: 'pricePerLiter',
+        type: 6,
         flags: 0,
       ),
     ],
@@ -93,7 +99,7 @@ Future<obx.Store> openStore({
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(1, 2044609857449711072),
+    lastEntityId: const obx_int.IdUid(1, 2541595248383457339),
     lastIndexId: const obx_int.IdUid(0, 0),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
@@ -116,35 +122,45 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (Milk object, fb.Builder fbb) {
-        final dateOffset = fbb.writeString(object.date);
-        fbb.startTable(5);
+        final dateOffset = object.date == null
+            ? null
+            : fbb.writeString(object.date!);
+        fbb.startTable(6);
         fbb.addInt64(0, object.id);
-        fbb.addInt64(1, object.morningMilk as int?);
-        fbb.addInt64(2, object.eveningMilk as int?);
+        fbb.addInt64(1, object.morningMilk);
+        fbb.addInt64(2, object.eveningMilk);
         fbb.addOffset(3, dateOffset);
+        fbb.addInt64(4, object.pricePerLiter);
         fbb.finish(fbb.endTable());
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
         final buffer = fb.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final morningMilkParam = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          6,
-          0,
-        );
-        final eveningMilkParam = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          8,
-          0,
-        );
-        final dateParam = const fb.StringReader(
-          asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 10, '');
-        final object = Milk(morningMilkParam, eveningMilkParam, dateParam)
-          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+
+        final object = Milk()
+          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
+          ..morningMilk = const fb.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            6,
+            0,
+          )
+          ..eveningMilk = const fb.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            8,
+            0,
+          )
+          ..date = const fb.StringReader(
+            asciiOptimization: true,
+          ).vTableGetNullable(buffer, rootOffset, 10)
+          ..pricePerLiter = const fb.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            12,
+            0,
+          );
 
         return object;
       },
@@ -171,4 +187,9 @@ class Milk_ {
 
   /// See [Milk.date].
   static final date = obx.QueryStringProperty<Milk>(_entities[0].properties[3]);
+
+  /// See [Milk.pricePerLiter].
+  static final pricePerLiter = obx.QueryIntegerProperty<Milk>(
+    _entities[0].properties[4],
+  );
 }

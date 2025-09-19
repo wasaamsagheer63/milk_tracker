@@ -20,11 +20,12 @@ class ObjectBox{
   int addData(Milk milkRecord){
    int id =  milk.put(milkRecord);
    print(milkRecord.id);
-    return id;
+
+   return id;
   }
-  Milk? getMilkByDate( String date){
+  Milk getMilkByDate( String date){
     Query query =milk.query(Milk_.date.equals(date)).build();
-    Milk? storedMilk =query.findFirst()??Milk(0, 0, "");
+    Milk storedMilk =query.findFirst()??Milk.create(0, 0, "",0);
     query.close();
     return storedMilk;
   }
@@ -32,9 +33,14 @@ class ObjectBox{
     milk.remove(milkRecord.id);
   }
 
-  List<Milk> getAllRecord(){
-    List<Milk> allRecord=milk.query().build().find();
-    return allRecord;
+  Stream<List<Milk>> getAllRecord(){
+    return milk.query().watch(triggerImmediately: true).map((record){
+      return record.find();
+    });
+  }
+  Future <List<Milk>>  getAllRecordAtOnce() async{
+    List<Milk> data = milk.getAll();
+    return data;
   }
 
 

@@ -17,7 +17,9 @@ class HomePageView extends GetView<HomePageViewModel> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appBarComponent.appBarComponent(context,objectBox),
+        appBar: PreferredSize(
+            preferredSize: const Size.fromHeight(140),
+            child:Obx(() => appBarComponent.appBarComponent(context,objectBox,history: controller.download.value))),
         body: Obx(() => screenSelection.showScreen(controller,objectBox)),
         bottomNavigationBar: Obx(() {
               return bottomNavigation.bottomNavigationBar(controller);

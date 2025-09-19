@@ -25,7 +25,7 @@ class HomePage extends StatelessWidget {
       ),
       debugShowCheckedModeBanner: false,
       getPages: [
-        GetPage(name: "/app_home_page", page:() => HomePageView(objectBox:objectBox),binding: HomePageBinding()),
+        GetPage(name: "/app_home_page", page:() => HomePageView(objectBox:objectBox),binding: HomePageBinding(objectBox:objectBox)),
       ],
       initialRoute: "/app_home_page",
     );

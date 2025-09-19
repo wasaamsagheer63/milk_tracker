@@ -1,27 +1,36 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:milk_tracker/database/objectbox.dart';
+import 'package:milk_tracker/view_models/settings_view_model.dart';
 
 import '../models/milk.dart';
 
 class DashBoardViewModel extends GetxController{
+  SettingsViewModel settingsViewModel = Get.find();
+  void onInit(){
+    super.onInit();
+    settingsViewModel.loadGoal();
+    print("loadGoal is called in dashboardViewModel");
+  }
 
 
 void storeData(ObjectBox objectBox,String morningQuantity,String eveningQuantity,{bool morning = false, bool evening = false}){
   DateTime now = DateTime.now();
   String formattedDate = DateFormat('dd-MMM-yyyy').format(now);
   Milk? storedMilk = objectBox.getMilkByDate(formattedDate);
-  Milk milk = storedMilk ?? Milk(0, 0, "");
+  Milk milk = storedMilk;
   milk.date = formattedDate;
+  milk.pricePerLiter = settingsViewModel.savedPrice.value;
   try{
     if(morning){
-      milk.morningMilk = num.tryParse(morningQuantity)??0;
+      milk.morningMilk = int.tryParse(morningQuantity)??0;
     }
     if(evening){
-      milk.eveningMilk = num.tryParse(eveningQuantity)??0;
+      milk.eveningMilk = int.tryParse(eveningQuantity)??0;
     }
     objectBox.addData(milk);
     Get.snackbar("Success", "Data is stored");
+    settingsViewModel.loadGoal();
   }
   catch (e){
     throw Exception("Error : ${e.toString()}");
@@ -32,6 +41,7 @@ String date(){
   String formattedDate = DateFormat('dd-MMM-yyyy').format(now);
   return formattedDate;
 }
+
 
 
 }

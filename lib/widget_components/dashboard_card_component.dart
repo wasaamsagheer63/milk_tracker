@@ -1,7 +1,10 @@
 import 'dart:ffi';
 
 import 'package:flutter/material.dart';
+import 'package:milk_tracker/views/dashboard_view.dart';
 import 'package:milk_tracker/widget_components/dialog_box.dart';
+
+import '../view_models/dash_board_view_model.dart';
 
 class DashBoardCard {
   Widget card(
@@ -75,7 +78,7 @@ class DashBoardCard {
     );
   }
 
-  Widget goalProgress() {
+  Widget goalProgress(DashBoardViewModel controller) {
     return Container(
       decoration: BoxDecoration(
         color: Color.fromRGBO(52, 53, 52, 0.9490196078431372),
@@ -97,7 +100,7 @@ class DashBoardCard {
                   ),
                 ),
                 Text(
-                  "100 %",
+                  "${controller.settingsViewModel.goalInPercentage.toString()} %",
                   style: TextStyle(
                     color: Color.fromRGBO(10, 197, 4, 0.9490196078431372),
                     fontWeight: FontWeight.w900,
@@ -106,7 +109,7 @@ class DashBoardCard {
               ],
             ),
             LinearProgressIndicator(
-              value: 0.5,
+              value: controller.settingsViewModel.goalInDecimal.value,
               minHeight: 10,
               borderRadius: BorderRadius.horizontal(
                 left: Radius.circular(15),
@@ -117,7 +120,7 @@ class DashBoardCard {
             ),
             Align(
               alignment: Alignment.centerRight,
-              child: Text("Goal:3L", style: TextStyle(color: Colors.white70)),
+              child: Text("${controller.settingsViewModel.savedGoal} L", style: TextStyle(color: Colors.white70)),
             ),
           ],
         ),

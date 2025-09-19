@@ -4,9 +4,11 @@ import 'package:objectbox/objectbox.dart';
 class Milk{
 @Id()
   int id = 0;
-  num morningMilk = 0;
-  num eveningMilk = 0;
-  String date;
+  int morningMilk = 0;
+  int eveningMilk = 0;
+  String? date;
+  int pricePerLiter = 0;
+  Milk();
 
-Milk(this.morningMilk, this.eveningMilk, this.date);
+Milk.create(this.morningMilk, this.eveningMilk, this.date, this.pricePerLiter);
 }

@@ -17,16 +17,13 @@ class BottomNavigation{
       unselectedLabelStyle: TextStyle(fontSize: 10),
       selectedItemColor: Color.fromRGBO(
           99, 183, 254, 0.9490196078431372),
-      elevation: 0,
+      elevation: 3,
       onTap: (value) {
-        print("it is tapped");
         controller.currentIndex.value = value;
         print(controller.currentIndex.value);
       },
       items: [
         bottomItem.item(home: true),
-        bottomItem.item(entry: true),
-        bottomItem.item(analytics: true),
         bottomItem.item(history: true),
         bottomItem.item(settings: true),
       ],);
